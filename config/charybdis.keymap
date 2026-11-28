@@ -35,7 +35,7 @@
             bindings = <&kp>, <&kp>;
         };
 
-        // Home row mods tuning for GUI, Alt, Ctrl
+        // Home row mods tuning for GUI, Ctrl, Alt, AltGr
         hm_mod: homerow_mod {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -47,11 +47,11 @@
             bindings = <&kp>, <&kp>;
         };
 
-        // Safe layer-tap for outer bottom keys (Pointer layer)
+        // Safe layer-tap for Scroll (Q) and Pointer (Z, /)
         ptr_lt: pointer_layer_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <190>;
+            tapping-term-ms = <155>;
             quick-tap-ms = <200>;
             require-prior-idle-ms = <125>;
             flavor = "tap-preferred";
@@ -62,42 +62,43 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // 0: BASE (Home Row: G-A-C-S | S-C-AltGr-G + 5 thumb keys)
+        // 0: BASE (Symmetric Home Row: Super-Ctrl-Shift-Alt-AltGr + Q hold for Scroll)
         base_layer {
             bindings = <
-&kp Q            &kp W            &kp E             &kp R             &kp T          &kp Y    &kp U             &kp I             &kp O            &kp P
-&hm_mod LGUI A   &hm_mod LCTRL S  &hm_sft LSHFT D   &hm_mod LALT F    &hm_mod RALT G &hm_mod RALT H &hm_mod LALT J    &hm_sft RSHFT K   &hm_mod RCTRL L  &hm_mod RGUI SEMI
-&ptr_lt PTR Z    &kp X            &kp C             &kp V             &kp B          &kp N    &kp M             &kp COMMA         &kp DOT          &ptr_lt PTR FSLH
-                                  &lt MEDIA ESC     &lt CODE SPACE    &lt NUM TAB    &kp RET  &lt NAV BSPC
+&ptr_lt SCROLL Q  &kp W            &kp E             &kp R             &kp T           &kp Y    &kp U             &kp I             &kp O            &kp P
+&hm_mod LGUI A    &hm_mod LCTRL S  &hm_sft LSHFT D   &hm_mod LALT F    &hm_mod RALT G  &hm_mod RALT H &hm_mod LALT J    &hm_sft RSHFT K   &hm_mod RCTRL L  &hm_mod RGUI SEMI
+&ptr_lt PTR Z     &kp X            &kp C             &kp V             &kp B           &kp N    &kp M             &kp COMMA         &kp DOT          &ptr_lt PTR FSLH
+                                   &lt MEDIA ESC     &lt CODE SPACE    &lt NUM TAB     &kp RET  &lt NAV BSPC
             >;
         };
 
+        // 1: NUMERAL (Hold Tab -> Consistent left mods + F1-F12 + Right numpad)
         num_layer {
             bindings = <
-&none      &none      &kp F7  &kp F8  &kp F9     &none    &kp N7  &kp N8  &kp N9  &none
-&kp LSHFT  &kp LALT   &kp F4  &kp F5  &kp F6     &none    &kp N4  &kp N5  &kp N6  &kp N0
-&kp LGUI   &kp LCTRL  &kp F1  &kp F2  &kp F3     &kp F10  &kp N1  &kp N2  &kp N3  &kp DOT
-                      &none   &none   &trans     &kp RET  &kp BSPC
+&kp F1    &kp F2     &kp F3     &kp F4    &kp F5     &kp F11   &kp N7  &kp N8  &kp N9  &kp F12
+&kp LGUI  &kp LCTRL  &kp LSHFT  &kp LALT  &kp RALT   &kp PLUS  &kp N4  &kp N5  &kp N6  &kp N0
+&kp F6    &kp F7     &kp F8     &kp F9    &kp F10    &kp MINUS &kp N1  &kp N2  &kp N3  &kp DOT
+                     &none      &none     &trans     &kp RET   &kp BSPC
             >;
         };
 
-        // 2: CODING (Hold Space -> Programming symbols for US AltGr-Intl)
+        // 2: CODING (Hold Space -> Consistent left mods + Full symbol suite)
         code_layer {
             bindings = <
-&kp TILDE  &kp GRAVE  &kp LT     &kp DLLR   &kp GT       &kp CARET  &kp LPAR  &kp RPAR  &kp MINUS  &kp UNDER
-&kp LSHFT  &kp AT     &kp HASH   &kp PRCNT  &kp PLUS     &kp AMPS   &kp LBRC  &kp RBRC  &kp EQUAL  &kp SQT
-&kp LGUI   &kp LCTRL  &kp PIPE   &kp QMARK  &kp FSLH     &kp ASTRK  &kp LBKT  &kp RBKT  &kp EXCL   &kp BSLH
-                      &kp LGUI   &trans     &kp LALT     &kp RET    &kp BSPC
+&kp TILDE  &kp GRAVE  &kp LT     &kp DLLR  &kp GT      &kp CARET  &kp LPAR  &kp RPAR  &kp MINUS  &kp UNDER
+&kp LGUI   &kp LCTRL  &kp LSHFT  &kp LALT  &kp RALT    &kp AMPS   &kp LBRC  &kp RBRC  &kp EQUAL  &kp SQT
+&kp AT     &kp HASH   &kp PRCNT  &kp PLUS  &kp FSLH    &kp ASTRK  &kp LBKT  &kp RBKT  &kp EXCL   &kp BSLH
+                      &none      &trans    &none       &kp RET    &kp BSPC
             >;
         };
 
-        // 3: NAVIGATION (Hold Backspace -> Vim HJKL arrows + Scroll trigger on G)
+        // 3: NAVIGATION (Hold Backspace -> Consistent left mods + Vim HJKL arrows)
         nav_layer {
             bindings = <
-&none      &none      &none      &none      &none          &none     &none      &none      &none      &none
-&kp LGUI   &kp LALT   &kp LCTRL  &kp LSHFT  &mo SCROLL     &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &caps_word
-&none      &none      &none      &none      &none          &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &kp INS
-                      &kp ESC    &kp SPACE  &kp TAB        &kp RET   &trans
+&none     &none      &none      &none     &none       &none     &none      &none      &none      &none
+&kp LGUI  &kp LCTRL  &kp LSHFT  &kp LALT  &kp RALT    &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &caps_word
+&none     &none      &none      &none     &none       &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &kp INS
+                     &kp ESC    &kp SPACE &kp TAB     &kp RET   &trans
             >;
         };
 
@@ -111,23 +112,23 @@
             >;
         };
 
-        // 5: POINTER (Hold Z or / -> Thumb mouse clicks + Scroll/Snipe + Modifiers)
+        // 5: POINTER (Hold Z or / -> Consistent mods + Thumb clicks + Scroll/Snipe)
         pointer_layer {
             bindings = <
-&none      &none        &none       &none      &none         &none     &none       &none       &none        &none
-&kp LGUI   &kp LALT     &kp LCTRL   &kp LSHFT  &none         &none     &kp RSHFT   &kp RCTRL   &kp LALT     &kp RGUI
-&trans     &mo SCROLL   &mo SNIPE   &none      &none         &none     &none       &mo SNIPE   &mo SCROLL   &trans
-                        &mkp MB2    &mkp MB1   &mkp MB3      &mkp MB3  &mkp MB1
+&none     &none       &none       &none     &none       &none     &none     &none       &none       &none
+&kp LGUI  &kp LCTRL   &kp LSHFT   &kp LALT  &kp RALT    &kp RALT  &kp LALT  &kp RSHFT   &kp RCTRL   &kp RGUI
+&trans    &mo SCROLL  &mo SNIPE   &tog PTR  &none       &none     &none     &mo SNIPE   &mo SCROLL  &trans
+                      &mkp MB2    &mkp MB1  &mkp MB3    &mkp MB3  &mkp MB1
             >;
         };
 
-        // 6: SCROLL (Trackball scroll layer mapped via overlay)
+        // 6: SCROLL (Hold Q -> Right thumb free for trackball + Instant Ctrl/Shift for Zoom/Pan)
         scroll_layer {
             bindings = <
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans    &trans  &trans
+&trans    &trans     &trans     &trans    &trans      &trans    &trans  &trans  &trans  &trans
+&kp LGUI  &kp LCTRL  &kp LSHFT  &kp LALT  &kp RALT    &trans    &trans  &trans  &trans  &trans
+&trans    &trans     &trans     &trans    &trans      &trans    &trans  &trans  &trans  &trans
+                     &mkp MB2   &mkp MB1  &mkp MB3    &trans    &trans
             >;
         };
 
@@ -152,4 +153,3 @@
         };
     };
 };
-
